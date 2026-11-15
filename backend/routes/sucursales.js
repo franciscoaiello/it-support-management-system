@@ -1,7 +1,25 @@
 const express = require('express');
 const router = express.Router();
 const connection = require('../connection');
+const {
+    obtenerSuc,
+    obtenerSucId,
+    postSuc,
+    patchSuc,
+    eliminarSuc,
+    sucursalIncId
+} = require('../controllers/controllers-suc');
+ 
 
+router.get(`/`, obtenerSuc);
+router.get(`/:id`, obtenerSucId);
+router.post(`/`, postSuc);
+router.patch(`/:id`, patchSuc);
+router.delete(`/:id`, eliminarSuc);
+router.get(`/:id/incidentes`, sucursalIncId);
+
+
+/*
 router.get(`/`, (req, res) => {
     connection.query(
         'SELECT * FROM sucursales;',
@@ -15,7 +33,6 @@ router.get(`/`, (req, res) => {
     );
 
 });
-
 router.get('/:id', (req, res, next) => {
     const id = req.params.id;
     
@@ -33,7 +50,6 @@ router.get('/:id', (req, res, next) => {
         }  
     );
 });
-
 router.post('/', (req, res) => {
     const nombre = req.body.nombre;
     const localidad = req.body.localidad;
@@ -64,7 +80,6 @@ router.post('/', (req, res) => {
         }
     );
 });
-
 router.patch(`/:id`, (req, res) => {
     const id = req.params.id;
     const nombre = req.body.nombre;
@@ -115,7 +130,6 @@ router.patch(`/:id`, (req, res) => {
     );
 
 });
-
 router.delete(`/:id`, (req, res) => {
     const id = req.params.id;
 
@@ -133,5 +147,6 @@ router.delete(`/:id`, (req, res) => {
         }
     );
 });
+*/
 
 module.exports = router;

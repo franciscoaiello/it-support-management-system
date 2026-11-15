@@ -1,7 +1,13 @@
 const express = require('express');
 const router = express.Router();
 const connection = require('../connection');
+const {obtenerInc,
+    obtenerIncId,
+    eliminarIncId,
+    patchIncId,
+    postInc} = require(`../controllers/controllers-inc`);
 
+/*
 router.get(`/`, (req, res) => {
     connection.query(
       'SELECT * FROM incidentes',
@@ -15,8 +21,8 @@ router.get(`/`, (req, res) => {
         }
       }  
     );
-});
-
+});*/
+/*
 router.get(`/:id`, (req, res) => {
     const id = req.params.id;
 
@@ -33,8 +39,8 @@ router.get(`/:id`, (req, res) => {
             }
         }
     );
-});
-
+});*/
+/*
 router.delete(`/:id`, (req,res) => {
     const id = req.params.id;
 
@@ -51,8 +57,8 @@ router.delete(`/:id`, (req,res) => {
             }
         }
     )
-});
-
+});*/
+/*
 router.patch(`/:id`, (req, res) => {
     const id = req.params.id;
     const titulo = req.body.titulo;
@@ -100,8 +106,8 @@ router.patch(`/:id`, (req, res) => {
             }
         }
     );
-});
-
+});*/
+/*
 router.post(`/`, (req, res) => {
     const titulo = req.body.titulo;
     const categoria = req.body.categoria;
@@ -138,5 +144,13 @@ router.post(`/`, (req, res) => {
         }
     );
 });
+*/
+
+router.get(`/`, obtenerInc);
+router.get(`/:id`, obtenerIncId);
+router.delete(`/:id`, eliminarIncId);
+router.patch(`/:id`, patchIncId);
+router.post(`/`, postInc);
+
 
 module.exports = router;
