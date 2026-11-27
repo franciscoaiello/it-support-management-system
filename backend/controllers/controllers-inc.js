@@ -1,8 +1,117 @@
 const connection = require(`../connection`);
 
 const obtenerInc = (req,res) => {
+    const estado = req.query.estado;
+    const prioridad = req.query.prioridad;
+    const categoria = req.query.categoria;
+    const sucursalId = req.query.sucursal_id;
+    const localidad = req.query.localidad;
+    const fechaDesde = req.query.fecha_desde;
+    const fechaHasta = req.query.fecha_hasta;
+
+    let query = `
+            SELECT *
+            FROM incidentes
+            JOIN sucursales
+            ON sucursales.id = incidentes.sucursal_id`;
+
+    const condiciones = [];
+    const valores = [];
+
+    if(localidad !== undefined){
+        condiciones.push(`incidentes.localidad = ?`);
+        valores.push(localidad);
+    }
+    if(fechaDesde !== undefined){
+        condiciones.push(`incidentes.fecha_creacion >= ?`);
+        valores.push(fechaDesde);
+    }
+    if(fechaHasta !== undefined){
+        condiciones.push(`incidentes.fecha_creacion <= ?`);
+        valores.push(fechaHasta);
+    }
+    if(estado !== undefined){
+        condiciones.push(`incidentes.estado = ?`);
+        valores.push(estado);
+    }
+    if(prioridad !== undefined){
+        condiciones.push(`incidentes.prioridad = ?`);
+        valores.push(prioridad);
+    }
+    if(categoria !== undefined){
+        condiciones.push(`incidentes.categoria = ?`);
+        valores.push(categoria);
+    }
+    if(sucursalId !== undefined){
+        condiciones.push(`incidentes.sucursal_id = ?`);
+        valores.push(sucursalId);
+    }
+    if(condiciones.length > 0){
+        query += ` WHERE ${condiciones.join(' AND ' )}`;
+    }
+
+    query += ` ORDER BY sucursales.id`;
+
+    console.log(valores);
+    console.log(condiciones);
+
     connection.query(
-        `SELECT * FROM incidentes JOIN sucursales ON sucursales.id = incidentes.sucursal_id ORDER BY sucursales.id`,
+        query,
+        valores,
+        (error, resultados) => {
+            console.log(error);
+            if(error){
+                res.status(500).json({mensaje: 'Error al cargar registros.'});
+                return;
+            }else if(resultados.length === 0){
+                res.status(200).json({mensaje: 'Sin registros para cargar.'});
+                return;
+            }else{
+                const incSuc = [];
+
+                resultados.forEach(resultado => {                    
+                    const Suc = {
+                        id: resultado.id,
+                        nombre: resultado.nombre,
+                        incidentes: []
+                    }
+
+                    const Inc = {
+                        titulo: resultado.titulo,
+                        categoria: resultado.categoria,
+                        prioridad: resultado.prioridad,
+                        estado: resultado.estado,
+                        fecha_creacion: resultado.fecha_creacion
+                    }
+
+                    const nuevaSuc = incSuc.find(sucursal => { return sucursal.id === resultado.id});
+
+                    if(nuevaSuc){
+                        nuevaSuc.incidentes.push(Inc);
+                    }else{
+                        Suc.incidentes.push(Inc);
+                        incSuc.push(Suc);
+                    }
+
+                })
+                res.json(incSuc);
+            }
+        }
+    );
+
+    /*
+    if(estado != undefined){
+        query += ` WHERE incidentes.estado = ?`;
+        valores.push(estado);
+    }
+
+    query += ` ORDER BY sucursales.id`;
+    console.log(query);
+    console.log(valores);
+
+    connection.query(
+        query,
+        [valores],
         (error, resultados) => {
 
             if(error){
@@ -43,6 +152,8 @@ const obtenerInc = (req,res) => {
             }
         }
     );
+
+    */
 };
 
 const obtenerIncId = (req, res) => {
