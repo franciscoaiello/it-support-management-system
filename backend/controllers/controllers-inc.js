@@ -98,62 +98,6 @@ const obtenerInc = (req,res) => {
             }
         }
     );
-
-    /*
-    if(estado != undefined){
-        query += ` WHERE incidentes.estado = ?`;
-        valores.push(estado);
-    }
-
-    query += ` ORDER BY sucursales.id`;
-    console.log(query);
-    console.log(valores);
-
-    connection.query(
-        query,
-        [valores],
-        (error, resultados) => {
-
-            if(error){
-                res.status(500).json({mensaje: 'Error al cargar registros.'});
-                return;
-            }else if(resultados.length === 0){
-                res.status(200).json({mensaje: 'Sin registros para cargar.'});
-                return;
-            }else{
-                const incSuc = [];
-
-                resultados.forEach(resultado => {                    
-                    const Suc = {
-                        id: resultado.id,
-                        nombre: resultado.nombre,
-                        incidentes: []
-                    }
-
-                    const Inc = {
-                        titulo: resultado.titulo,
-                        categoria: resultado.categoria,
-                        prioridad: resultado.prioridad,
-                        estado: resultado.estado,
-                        fecha_creacion: resultado.fecha_creacion
-                    }
-
-                    const nuevaSuc = incSuc.find(sucursal => { return sucursal.id === resultado.id});
-
-                    if(nuevaSuc){
-                        nuevaSuc.incidentes.push(Inc);
-                    }else{
-                        Suc.incidentes.push(Inc);
-                        incSuc.push(Suc);
-                    }
-
-                })
-                res.json(incSuc);
-            }
-        }
-    );
-
-    */
 };
 
 const obtenerIncId = (req, res) => {
