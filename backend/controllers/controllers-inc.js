@@ -27,7 +27,8 @@ const obtenerInc = (req,res) => {
         valores.push(fechaDesde);
     }
     if(fechaHasta !== undefined){
-        condiciones.push(`incidentes.fecha_creacion <= ?`);
+        console.log(fechaHasta);
+        condiciones.push(`incidentes.fecha_creacion < DATE_ADD(?, INTERVAL 1 DAY)`);
         valores.push(fechaHasta);
     }
     if(estado !== undefined){
@@ -52,14 +53,10 @@ const obtenerInc = (req,res) => {
 
     query += ` ORDER BY sucursales.id`;
 
-    console.log(valores);
-    console.log(condiciones);
-
     connection.query(
         query,
         valores,
         (error, resultados) => {
-            console.log(error);
             if(error){
                 res.status(500).json({mensaje: 'Error al cargar registros.'});
                 return;
