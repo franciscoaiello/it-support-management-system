@@ -1,6 +1,7 @@
 const connection = require(`../connection`);
 
 const obtenerInc = (req,res) => {
+    //Valores para los filtros opcionales recividos de query.
     const estado = req.query.estado;
     const prioridad = req.query.prioridad;
     const categoria = req.query.categoria;
@@ -9,6 +10,7 @@ const obtenerInc = (req,res) => {
     const fechaDesde = req.query.fecha_desde;
     const fechaHasta = req.query.fecha_hasta;
 
+    //Consulta SQL base a la que se agregaran las condiciones y valores variables.
     let query = `
             SELECT *
             FROM incidentes
@@ -64,6 +66,8 @@ const obtenerInc = (req,res) => {
                 res.status(200).json({mensaje: 'Sin registros para cargar.'});
                 return;
             }else{
+
+                //Generacion de array si el local no existe. Y generacion de inc solo, si el local existe.
                 const incSuc = [];
 
                 resultados.forEach(resultado => {                    
@@ -96,7 +100,7 @@ const obtenerInc = (req,res) => {
         }
     );
 };
-
+//Busqueda de incidentes por ID.
 const obtenerIncId = (req, res) => {
     const id = req.params.id;
 
@@ -117,6 +121,7 @@ const obtenerIncId = (req, res) => {
     )
 };
 
+//Eliminacion, modificacion y generacion de incidentes por ID, con manejo de error en la query y array vacio.
 const eliminarIncId = (req, res) => {
     const id = req.params.id;
 
@@ -136,7 +141,6 @@ const eliminarIncId = (req, res) => {
         }
     );
 };
-
 const patchIncId = (req, res) => {
     const id = req.params.id;
     const titulo = req.body.titulo;

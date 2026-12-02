@@ -5,7 +5,7 @@ const incRouter = require('./routes/incidentes');
 const app = express();
 const PORT = 3000;
 
-
+//Punto de entrada del backend.
 app.use(express.json());
 app.use(`/sucursales`, sucRouter);
 app.use(`/incidentes`, incRouter);

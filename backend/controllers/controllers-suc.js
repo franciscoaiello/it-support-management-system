@@ -1,5 +1,7 @@
 const connection = require('../connection');
 
+//Funciones para obtener sucursales, eliminarlas, crearlas y modificarlas.
+
 const obtenerSuc = (req,res) => {
     connection.query(
         `SELECT * FROM sucursales`,
@@ -16,7 +18,6 @@ const obtenerSuc = (req,res) => {
         }
     );
 };
-
 
 const obtenerSucId = (req, res) => {
     const id = req.params.id;
@@ -158,7 +159,7 @@ const sucursalIncId = (req, res) => {
                 res.status(500).json({mensaje: "Error al cargar registros"});
             }else if(resultados.length === 0){
                 res.status(404).json({mensaje: 'Sucursal sin registros.'});
-            }else{
+            }else{//Trae cada sucursal una vez, con todos sus incidentes agrupados por sucursal.
                 const incSuc = {
                     id: resultados[0].id,
                     nombre: resultados[0].nombre,

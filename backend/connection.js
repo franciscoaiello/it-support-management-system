@@ -7,5 +7,5 @@ const connection = mysql.createConnection(
         database: process.env.DB_NAME
     }
 );
-
+//Conexion a base de datos.
 module.exports = connection;
